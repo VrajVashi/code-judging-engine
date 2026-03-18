@@ -1,0 +1,27 @@
+name: Code Engine CI/CD
+
+# 1. THE TRIGGER: When should this robot wake up?
+on:
+  push:
+    branches:
+      - main
+      - master
+
+# 2. THE JOBS: What should the robot do?
+jobs:
+  build-and-test:
+    # We tell GitHub to rent a temporary Linux server for us
+    runs-on: ubuntu-latest 
+
+    steps:
+      # Step A: Download your code from your repository onto the Linux server
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v3
+
+      # Step B: Test the API Dockerfile
+      - name: ⚙️ Build API Image
+        run: docker build -t code-judging-api -f Dockerfile.api .
+
+      # Step C: Test the Worker Dockerfile
+      - name: ⚙️ Build Worker Image
+        run: docker build -t code-judging-worker -f Dockerfile.worker .
